@@ -48,6 +48,8 @@ public class Pusher : MonoBehaviour
 
             yield return null;
         }
-            fever = false;
+        //ここでカウンター０にする
+            
+        fever = false;
     }
 }
