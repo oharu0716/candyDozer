@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Reflection.Emit;
+using TMPro;
 using UnityEngine;
 
 public class CandyManager : MonoBehaviour
@@ -10,6 +11,7 @@ public class CandyManager : MonoBehaviour
     public int candy = DefaultCandyamount;
     //ストック回復までの残り秒数
     int counter;
+    public TextMeshProUGUI candyAmount;
 
     public void ConsumeCandy()
     {
@@ -26,21 +28,15 @@ public class CandyManager : MonoBehaviour
         candy += amount;
     }
 
-    void OnGUI()
-    {
-        GUI.color = Color.black;
-
-        //キャンディのストック数を表示
-        string label = "Candy : " + candy;
-        
-        //回復カウントしている時明け秒数を表示
-        if (counter > 0) label = label + "(" + counter + "s)";
-
-        GUI.Label(new Rect(50, 50, 100, 30), label);
-    }
-
     void Update()
     {
+        //キャンディのストック数を表示
+        string label = "Candy : " + candy;
+
+        //回復カウントしている時明け秒数を表示
+        if (counter > 0) label = label + "(" + counter + "s)";
+        candyAmount.text = label;
+
         if (candy < DefaultCandyamount && counter <= 0)
         {
             StartCoroutine(RecoverCandy());

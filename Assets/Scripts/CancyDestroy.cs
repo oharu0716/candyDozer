@@ -6,6 +6,8 @@ public class CancyDestroy : MonoBehaviour
 {
     public CandyManager candyManager;
     public int reward;
+    public GameObject effectPrefab;
+    public Vector3 effectRotation;
 
     void OnTriggerEnter(Collider other)
     {
@@ -13,8 +15,17 @@ public class CancyDestroy : MonoBehaviour
         {
             //指定数だけCandyのストックを増やす
             candyManager.AddCandy(reward);
-            
+
             Destroy(other.gameObject);
+
+            if (effectPrefab != null)
+            {
+                Instantiate(
+                    effectPrefab,
+                    other.transform.position,
+                    Quaternion.Euler(effectRotation)
+                );
+            }
         }
     }
 }
