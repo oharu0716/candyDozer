@@ -21,8 +21,9 @@ public class Pusher : MonoBehaviour
         float z;
         if (candyDestroy.fever_count == 10)
         {
-            z = amplitude * Mathf.Sin(Time.time * (speed + 1));
-            fever = true;
+            StartCoroutine(FeverTime());
+            //z = amplitude * Mathf.Sin(Time.time * (speed + 1));
+
             //candyDestroy.fever_count = 0;
         }
         else
@@ -33,9 +34,20 @@ public class Pusher : MonoBehaviour
 
         transform.localPosition = startPosition + new Vector3(0, 0, z);
     }
-    
-    IEnumerator RecoverCandy()
+
+    IEnumerator FeverTime()
     {
-        yield return null;
+        fever = true;
+        float timer = 0f;
+        while (timer < 10)
+        {
+            timer += Time.deltaTime;
+
+            // 毎フレーム何かする場合ここに書く
+            // 例: transform.Rotate(...);
+
+            yield return null;
+        }
+            fever = false;
     }
 }

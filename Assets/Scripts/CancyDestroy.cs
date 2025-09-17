@@ -8,6 +8,7 @@ public class CancyDestroy : MonoBehaviour
     public int reward;
     public GameObject effectPrefab;
     public Vector3 effectRotation;
+    public Pusher pusher;
     //フィーバーカウンター
     public int fever_count = 0;
 
@@ -27,7 +28,10 @@ public class CancyDestroy : MonoBehaviour
                     other.transform.position,
                     Quaternion.Euler(effectRotation)
                 );
-                fever_count++;
+                if (pusher == false)
+                { 
+                    fever_count++;
+                }
             }
         }
     }
