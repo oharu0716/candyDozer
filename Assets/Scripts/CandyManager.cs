@@ -12,6 +12,7 @@ public class CandyManager : MonoBehaviour
     //ストック回復までの残り秒数
     int counter;
     public TextMeshProUGUI candyAmount;
+    
 
     public void ConsumeCandy()
     {

@@ -487,6 +487,11 @@ MonoBehaviour:
   shotTorque: 30
   baseWidth: 5
   shotPowerText: {fileID: 1777613625}
+  bicCandyPrefabs:
+  - {fileID: 6847085026920139936, guid: eb6bc429fac309b499f6d3ab6670585c, type: 3}
+  - {fileID: 6847085026920139936, guid: dca682b8551dd234bb6206e257c0f13d, type: 3}
+  - {fileID: 6847085026920139936, guid: 2fea07259173416429bc6e9f2dadb1d5, type: 3}
+  - {fileID: 6847085026920139936, guid: 20ab26c2266eb724baa1fb1af4abf7c5, type: 3}
 --- !u!4 &172243488
 Transform:
   m_ObjectHideFlags: 0
@@ -2528,6 +2533,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   amplitude: 2
   speed: 0.5
+  candyDestroy: {fileID: 1885753361}
+  fever: 0
 --- !u!1 &778306238
 GameObject:
   m_ObjectHideFlags: 0
@@ -2583,6 +2590,7 @@ MonoBehaviour:
   reward: 0
   effectPrefab: {fileID: 0}
   effectRotation: {x: 0, y: 0, z: 0}
+  fever_count: 0
 --- !u!4 &778306241
 Transform:
   m_ObjectHideFlags: 0
@@ -4800,6 +4808,7 @@ MonoBehaviour:
   reward: 3
   effectPrefab: {fileID: 7636618651509285095, guid: 8434191dfe4eeb840afe3d4515d8da73, type: 3}
   effectRotation: {x: -90, y: 0, z: 0}
+  fever_count: 0
 --- !u!1 &1897026871
 GameObject:
   m_ObjectHideFlags: 0

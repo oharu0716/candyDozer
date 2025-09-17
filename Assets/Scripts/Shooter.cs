@@ -18,6 +18,10 @@ public class Shooter : MonoBehaviour
     public float shotTorque;
     public float baseWidth;
     public TextMeshProUGUI shotPowerText;
+    //巨大キャンディまでのカウントと巨大キャンディプレハブ
+    int bic_counter;
+    public GameObject[] bicCandyPrefabs;
+    
 
     void Start()
     {
@@ -46,6 +50,8 @@ public class Shooter : MonoBehaviour
 
         //Candyのストックを消費
         candyManager.ConsumeCandy();
+        //巨大キャンディまでのカウントダウン
+        bic_counter++;
         //ShotPowerを消費
         ConsumePower();
         //サウンドを再生
@@ -70,6 +76,11 @@ public class Shooter : MonoBehaviour
     GameObject SampleCandy()
     {
         int index = Random.Range(0, candyPrefabs.Length);
+        if (bic_counter == 10)
+        {
+            bic_counter = 0;
+            return bicCandyPrefabs[index];
+        }
         return candyPrefabs[index];
     }
 
