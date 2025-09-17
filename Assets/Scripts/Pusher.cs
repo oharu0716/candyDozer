@@ -22,9 +22,11 @@ public class Pusher : MonoBehaviour
         if (candyDestroy.fever_count == 10)
         {
             StartCoroutine(FeverTime());
-            //z = amplitude * Mathf.Sin(Time.time * (speed + 1));
 
-            //candyDestroy.fever_count = 0;
+        }
+        if (fever == true)
+        { 
+            z = amplitude * Mathf.Sin(Time.time * (speed + 1));
         }
         else
         {
@@ -49,7 +51,7 @@ public class Pusher : MonoBehaviour
             yield return null;
         }
         //ここでカウンター０にする
-            
+        candyDestroy.fever_count = 0;    
         fever = false;
     }
 }
